@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дагестанское землячество РТУ МИРЭА</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* VOICE: торжественно и тепло — вечер землячества, горы, золото, технологии
+   IDEA: ночной Дагестан под золотыми «дорожками» микросхем — как на гербе землячества
+   PICTURE: силуэт гор с параллаксом, бегущие золотые импульсы по схеме, логотип в вращающемся кольце
+   COLOUR and TYPE: глубокий изумрудный фон, золото — главный акцент, полосы флага (зелёный/синий/красный); Unbounded + Manrope
+   LAYOUT: полноэкранные слайды со snap-прокруткой, стрелки/клавиши/точки, анимация при входе в слайд */
+:root{color-scheme:dark;--bg:#06120e;--bg2:#0b1f18;--ink:#f3efe2;--mute:#b9b49f;--gold:#e6b84a;--gold2:#ffd97a;--g:#1f8a4c;--b:#1f5fb8;--r:#c3262c;--card:rgba(14,36,28,.72);--line:rgba(230,184,74,.28)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,4.2vw,52px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.gold{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.mtn{position:fixed;left:-5%;right:-5%;bottom:0;height:34vh;z-index:1;pointer-events:none;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mtn svg{width:100%;height:100%;display:block}
+.flag{position:fixed;left:0;right:0;top:0;height:4px;z-index:5;display:flex}
+.flag i{flex:1}.flag i:nth-child(1){background:var(--g)}.flag i:nth-child(2){background:var(--b)}.flag i:nth-child(3){background:var(--r)}
+.prog{position:fixed;left:0;top:4px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:6;width:0;transition:width .5s}
+.deck{position:relative;z-index:2;height:100dvh;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;width:100vw;height:100dvh;scroll-snap-align:start;position:relative;overflow-y:auto;overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:72px max(5vw,18px) 110px}
+.in{width:100%;max-width:1200px}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--gold);font-weight:700;margin-bottom:18px}
+.tag::before{content:"";width:28px;height:2px;background:var(--gold)}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:640px;margin-top:16px}
+/* entrance animation */
+.a{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.on .a{opacity:1;transform:none}
+.on .a:nth-child(2){transition-delay:.12s}.on .a:nth-child(3){transition-delay:.24s}.on .a:nth-child(4){transition-delay:.36s}.on .a:nth-child(5){transition-delay:.48s}.on .a:nth-child(6){transition-delay:.6s}
+.st>*{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.on .st>*{opacity:1;transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(230,184,74,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,opacity .7s}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w>span{display:inline-block;transform:translateY(105%) rotate(4deg);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.on .w>span{transform:none}
+#cg{position:fixed;left:0;top:0;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(230,184,74,.10),transparent 60%);pointer-events:none;z-index:1;transform:translate(-500px,-500px)}
+.s>.in{transition:transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+.s:not(.cur)>.in{transform:scale(.94);filter:blur(3px)}
+/* nav */
+.nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:10px;background:rgba(6,18,14,.78);border:1px solid var(--line);border-radius:999px;padding:6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px}
+.nav button:hover,.nav button:focus-visible{background:rgba(230,184,74,.16);outline:none}
+.dots{display:flex;gap:6px;padding:0 4px}
+.dots b{width:8px;height:8px;border-radius:9px;background:rgba(243,239,226,.25);cursor:pointer;transition:all .35s}
+.dots b.cur{width:26px;background:var(--gold)}
+.num{font:600 13px Manrope;color:var(--mute);min-width:44px;text-align:center}
+@media(max-width:600px){.dots{display:none}.s{padding:56px 16px 100px;align-items:flex-start}}
+</style>
+
+<canvas id="fx"></canvas>
+<div id="cg"></div>
+<div class="flag"><i></i><i></i><i></i></div>
+<div class="prog" id="prog"></div>
+<div class="mtn" id="mtn">
+<svg viewBox="0 0 1600 340" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a2c"/><stop offset="1" stop-color="#07140f"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e271e"/><stop offset="1" stop-color="#050e0b"/></linearGradient>
+</defs>
+<path d="M0 230 L120 170 L210 200 L330 90 L420 150 L520 110 L640 40 L760 130 L860 100 L980 160 L1090 70 L1200 140 L1320 110 L1440 170 L1600 120 V340 H0Z" fill="url(#m1)" opacity=".85"/>
+<path d="M640 40 L600 72 L628 66 L652 84 L676 64 L700 78 Z M1090 70 L1060 96 L1086 90 L1108 104 L1126 92Z" fill="#e8e2cf" opacity=".55"/>
+<path d="M0 290 L140 240 L260 270 L380 210 L500 250 L620 200 L760 260 L900 220 L1040 270 L1180 215 L1320 255 L1460 225 L1600 260 V340 H0Z" fill="url(#m2)"/>
+<path d="M0 290 L140 240 L260 270 L380 210 L500 250 L620 200 L760 260 L900 220 L1040 270 L1180 215 L1320 255 L1460 225 L1600 260" fill="none" stroke="#e6b84a" stroke-opacity=".35" stroke-width="1.5"/>
+</svg>
+</div>
+
+<main class="deck" id="deck">
+
+<!-- 1. Титул -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,76px);font-weight:900;letter-spacing:-.01em}
+.hero h1 span{display:block;background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,#b9822a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--ink);background:rgba(230,184,74,.07)}
+.emb{position:relative;aspect-ratio:1;width:min(440px,80vw);justify-self:center}
+.emb img{position:absolute;inset:12%;width:76%;height:76%;object-fit:cover;border-radius:50%;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 3px rgba(230,184,74,.5);animation:float 6s ease-in-out infinite}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.ring2{position:absolute;inset:5%;width:90%;height:90%;animation:spin 26s linear infinite reverse}
+.glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(230,184,74,.35),transparent 65%);filter:blur(20px);animation:pulse 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes pulse{50%{opacity:.45;transform:scale(1.06)}}
+.hint{margin-top:28px;font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.hint kbd{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font:600 13px Manrope;color:var(--gold)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.emb{order:-1;width:min(300px,70vw)}}
+</style>
+<section class="s" data-t="Начало">
+<div class="in hero">
+<div>
+<div class="tag a">Встреча землячества · 2026</div>
+<h1 class="a">Дагестанское землячество<span>РТУ МИРЭА</span></h1>
+<p class="lead a">Ассаламу алейкум! Сегодня знакомимся, вспоминаем, кто вёл землячество все эти годы, разбираем стипендии и просто проводим вечер вместе.</p>
+<div class="meta a"><span class="pill">Горы</span><span class="pill">Традиции</span><span class="pill">Технологии</span><span class="pill">Братство</span></div>
+<div class="hint a">Листайте: <kbd>←</kbd><kbd>→</kbd> или пробел · <kbd>F</kbd> — полный экран</div>
+</div>
+<div class="emb a">
+<div class="glow"></div>
+<svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs>
+<text fill="#e6b84a" font-family="Unbounded" font-size="8.4" letter-spacing="3.2"><textPath href="#cp">ДАГЕСТАН · МОСКВА · РТУ МИРЭА · ЗЕМЛЯЧЕСТВО · ВМЕСТЕ · </textPath></text></svg>
+<svg class="ring2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="none" stroke="#e6b84a" stroke-opacity=".5" stroke-dasharray="2 7"/></svg>
+<img src="zeml.webp" alt="Логотип Дагестанского землячества РТУ МИРЭА">
+</div>
+</div>
+</section>
+
+<!-- 2. МИРЭА -->
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.logo-card{background:#fff;border-radius:24px;padding:clamp(18px,3vw,36px);box-shadow:0 30px 70px rgba(0,0,0,.45);position:relative}
+.logo-card img{width:100%;display:block}
+.logo-card::before{content:"";position:absolute;inset:-2px;border-radius:26px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,var(--gold) 80%,transparent 90%);z-index:-1;animation:ang 5s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ang{to{--ang:360deg}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.fact .big{font:700 clamp(28px,3.4vw,42px)/1 Unbounded;color:var(--gold)}
+.fact p{font-size:14px;color:var(--mute);margin-top:8px}
+.dirs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+<section class="s" data-t="РТУ МИРЭА">
+<div class="in two">
+<div>
+<div class="tag a">Наш университет</div>
+<h2 class="a">РТУ МИРЭА — <span class="gold">технологический</span> университет Москвы</h2>
+<p class="lead a">Один из крупнейших технических вузов страны: IT, искусственный интеллект, кибербезопасность, радиоэлектроника, химические технологии, управление и экономика. Девиз — «Вместе создаём будущее».</p>
+<div class="dirs a"><span class="pill">IT и ИИ</span><span class="pill">Кибербезопасность</span><span class="pill">Радиоэлектроника</span><span class="pill">Химтех</span><span class="pill">Управление</span></div>
+</div>
+<div>
+<div class="logo-card a"><img src="mirea.webp" alt="Логотип РТУ МИРЭА"></div>
+<div class="facts st">
+<div class="card fact"><div class="big" data-count="1947">1947</div><p>год основания — история МИРЭА начинается с послевоенного института</p></div>
+<div class="card fact"><div class="big" data-count="2015">2015</div><p>объединение с МИТХТ им. Ломоносова и другими вузами в единый РТУ МИРЭА</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. План встречи -->
+<style>
+.agenda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px;position:relative}
+.ag{position:relative;padding:20px 18px 18px}
+.ag .no{font:900 34px/1 Unbounded;color:transparent;-webkit-text-stroke:1.5px var(--gold);opacity:.85}
+.ag h3{margin-top:14px;font-size:16px}
+.ag p{color:var(--mute);font-size:14px;margin-top:6px}
+.ag .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--g),var(--b),var(--r));transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.on .ag .bar{width:100%}
+.ag.hot{border-color:rgba(230,184,74,.7);background:linear-gradient(160deg,rgba(230,184,74,.18),var(--card))}
+@media(max-width:980px){.agenda{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.agenda{grid-template-columns:1fr}}
+</style>
+<section class="s" data-t="План встречи">
+<div class="in">
+<div class="tag a">Сегодня</div>
+<h2 class="a">Что будет на <span class="gold">встрече</span></h2>
+<p class="lead a">Короткий план вечера — чтобы все понимали, что впереди.</p>
+<div class="agenda st" id="agenda"></div>
+</div>
+</section>
+
+<!-- 4. Землячество -->
+<style>
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(135deg,rgba(230,184,74,.25),rgba(230,184,74,.05));border:1px solid var(--line)}
+.ico svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.grid4 p{color:var(--mute);font-size:15px;margin-top:8px}
+.quote{margin-top:28px;font:500 clamp(17px,1.8vw,22px)/1.4 Unbounded;color:var(--ink);border-left:3px solid var(--gold);padding-left:18px;max-width:820px}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+</style>
+<section class="s" data-t="Землячество">
+<div class="in">
+<div class="tag a">Кто мы</div>
+<h2 class="a">Землячество — это <span class="gold">семья</span> вдали от дома</h2>
+<p class="lead a">Объединяем студентов из Дагестана, которые учатся в РТУ МИРЭА. Главное — организовывать мероприятия и проводить время вместе, чтобы никто в Москве не чувствовал себя один.</p>
+<div class="grid4 st">
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Мероприятия</h3><p>Встречи, праздники, вечера землячества, турниры и выезды.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.4-4.5 4-4.5 1.2 0 2 .4 2 .4"/></svg></div><h3>Время вместе</h3><p>Спорт, прогулки, чай после пар — просто быть рядом со своими.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div><h3>Помощь</h3><p>Поддерживаем первокурсников: учёба, общежитие, любые вопросы.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20l6-10 4 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/></svg></div><h3>Традиции</h3><p>Сохраняем культуру, язык и традиции народов Дагестана.</p></div>
+</div>
+<p class="quote a">«Нас много, мы разные — аварцы, даргинцы, лакцы, лезгины, кумыки, табасаранцы и многие другие. Здесь мы — одно землячество».</p>
+</div>
+</section>
+
+<!-- 5. Кто я: Магомеднур -->
+<style>
+.me{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,70px);align-items:center}
+.port{position:relative;width:min(380px,74vw);aspect-ratio:1;justify-self:center}
+.port .disk{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1d4a38,#0a1d16 70%);box-shadow:0 0 0 3px rgba(230,184,74,.55),0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.port .disk svg{position:absolute;left:12%;right:12%;bottom:-4%;width:76%}
+.orb{position:absolute;inset:0;animation:spin 22s linear infinite}
+.orb span{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--r)) translate(calc(min(380px,74vw)/2 - 8px)) rotate(calc(-1 * var(--r)))}
+.orb span i{position:absolute;left:0;top:0;translate:-50% -50%;font:700 13px Manrope;font-style:normal;color:var(--bg);background:var(--gold);padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4);animation:spin 22s linear infinite reverse}
+.name{font:900 clamp(32px,4.6vw,60px)/1.02 Unbounded;margin-top:6px}
+.name small{display:block;font-size:.55em;color:var(--gold);font-weight:700;margin-top:8px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.chips .card{padding:16px 18px}
+.chips .grp{margin:0}
+.chips b{display:block;font:700 17px Unbounded;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 16px;border-radius:999px;background:rgba(230,184,74,.12);border:1px solid var(--line);font-weight:700;color:var(--gold2)}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:#3ad07a;box-shadow:0 0 0 0 rgba(58,208,122,.6);animation:live 1.8s infinite}
+@keyframes live{70%{box-shadow:0 0 0 12px rgba(58,208,122,0)}}
+@media(max-width:860px){.me{grid-template-columns:1fr}.port{width:min(260px,64vw)}.orb span{transform:rotate(var(--r)) translate(calc(min(260px,64vw)/2 - 8px)) rotate(calc(-1 * var(--r)))}}
+@media(max-width:480px){.chips{grid-template-columns:1fr}}
+</style>
+<section class="s" data-t="Кто я">
+<div class="in me">
+<div class="port a">
+<div class="glow"></div>
+<div class="disk"><svg viewBox="0 0 200 210" aria-hidden="true"><defs><linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd97a"/><stop offset="1" stop-color="#b9822a"/></linearGradient></defs><circle cx="100" cy="62" r="40" fill="url(#sil)"/><path d="M20 210c0-52 36-88 80-88s80 36 80 88z" fill="url(#sil)"/></svg></div>
+<div class="orb"><span style="--r:-30deg"><i>&lt;/&gt; код</i></span><span style="--r:90deg"><i>ИИТ</i></span><span style="--r:210deg"><i>Председатель</i></span></div>
+</div>
+<div>
+<div class="tag a">Кто я</div>
+<h1 class="name a">Ашалмагомедов<br>Магомеднур<small>Председатель землячества</small></h1>
+<div class="chips st">
+<div class="card"><div class="grp">Направление</div><b>Программная инженерия</b></div>
+<div class="card"><div class="grp">Институт</div><b>Институт информационных технологий</b></div>
+</div>
+<div class="badge a">Действующий председатель — пишите по любым вопросам</div>
+</div>
+</div>
+</section>
+
+<!-- 6. Планы землячества -->
+<style>
+.road{position:relative;margin-top:30px}
+.road svg.rp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.road svg.rp path{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:6 8;opacity:.55}
+.goals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.goal{text-align:left}
+.goal:nth-child(even){margin-top:46px}
+.goal .gi{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 55%,#9a6a1c);box-shadow:0 12px 30px rgba(0,0,0,.45);margin-bottom:14px}
+.goal .gi svg{width:32px;height:32px;stroke:#2a1a04;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.goal p{color:var(--mute);font-size:14px;margin-top:6px}
+.ball{animation:bounce 1.3s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes bounce{50%{transform:translateY(-8px) rotate(180deg)}}
+.spark{animation:twink 2s ease-in-out infinite}
+@keyframes twink{50%{transform:scale(1.15) rotate(12deg)}}
+@media(max-width:1000px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goal:nth-child(even){margin-top:0}.road svg.rp{display:none}}
+@media(max-width:480px){.goals{grid-template-columns:1fr}}
+</style>
+<section class="s" data-t="Планы">
+<div class="in">
+<div class="tag a">Куда идём</div>
+<h2 class="a">Планы <span class="gold">землячества</span></h2>
+<p class="lead a">Хотим, чтобы о нас знали в университете: больше встреч, спорт и победы на IT-соревнованиях.</p>
+<div class="road">
+<svg class="rp" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M40 40 C140 40 140 90 240 90 S340 40 440 40 S540 90 640 90 S740 40 840 40"/></svg>
+<div class="goals st">
+<div class="card goal"><div class="gi"><svg viewBox="0 0 24 24" class="spark"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><h3>Больше мероприятий</h3><p>Регулярные встречи, праздники, вечера и выезды всем землячеством.</p></div>
+<div class="card goal"><div class="gi"><svg viewBox="0 0 24 24" class="ball"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z M12 3v4M21 10l-5 0M3 10h5M7 20l2.5-5M17 20l-2.5-5"/></svg></div><h3>Футбол</h3><p>Собрать команду землячества и выступить на турнирах и соревнованиях.</p></div>
+<div class="card goal"><div class="gi"><svg viewBox="0 0 24 24" class="spark"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3>Хакатоны</h3><p>Ходить командами на хакатоны и IT-кейсы — побеждать и расти.</p></div>
+<div class="card goal"><div class="gi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 8v6M14 11h6"/></svg></div><h3>Новые люди</h3><p>Находить дагестанцев на всех курсах и помогать первокурсникам освоиться.</p></div>
+<div class="card goal"><div class="gi"><svg viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><path d="M12 3l2.5 2 3.2-.4.9 3.1 2.6 1.9-1.3 3 1.3 3-2.6 1.9-.9 3.1-3.2-.4L12 21l-2.5-2-3.2.4-.9-3.1-2.6-1.9 1.3-3-1.3-3 2.6-1.9.9-3.1 3.2.4z"/></svg></div><h3>Партнёры</h3><p>Дружить с АМД, Moscow IT Club и другими землячествами Москвы.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 7. Председатели -->
+<style>
+.chain{position:relative;margin-top:46px}
+.chain svg.path{position:absolute;left:0;right:0;top:58px;width:100%;height:6px;overflow:visible}
+.chain svg.path line{stroke:var(--gold);stroke-width:2;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.4s ease .3s}
+.on .chain svg.path line{stroke-dashoffset:0}
+.people{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative}
+.pp{text-align:center;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.on .pp{opacity:1;transform:none}
+.av{width:118px;height:118px;max-width:100%;aspect-ratio:1;height:auto;margin:0 auto;border-radius:50%;display:grid;place-items:center;font:900 40px Unbounded;color:var(--bg);background:conic-gradient(from 210deg,var(--gold2),var(--gold),#a8741f,var(--gold2));box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line),0 18px 40px rgba(0,0,0,.5);position:relative;transition:transform .35s}
+.pp:hover .av{transform:translateY(-6px) rotate(-4deg)}
+.pp .n{font:700 17px Unbounded;margin-top:18px}
+.pp .k{font-size:13px;color:var(--mute);margin-top:4px}
+.pp.now .av{animation:halo 2.4s ease-in-out infinite}
+.pp.now .k{color:var(--gold);font-weight:700}
+@keyframes halo{50%{box-shadow:0 0 0 6px var(--bg),0 0 0 9px var(--gold),0 0 50px rgba(230,184,74,.55)}}
+@media(max-width:900px){.people{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:30px}.chain svg.path{display:none}}
+@media(max-width:420px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}.av{font-size:30px}}
+</style>
+<section class="s" data-t="Председатели">
+<div class="in">
+<div class="tag a">Летопись</div>
+<h2 class="a">Председатели <span class="gold">землячества</span></h2>
+<p class="lead a">Люди, которые из года в год собирали нас вместе. Эстафета передаётся дальше.</p>
+<div class="chain">
+<svg class="path" aria-hidden="true"><line x1="8%" y1="3" x2="92%" y2="3"/></svg>
+<div class="people" id="people"></div>
+</div>
+</div>
+</section>
+
+<!-- 8. Герман -->
+<style>
+.gm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.gm .name{font-size:clamp(28px,3.8vw,50px)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.nums .card{padding:16px;text-align:center}
+.nums .big{font:900 clamp(30px,3.6vw,44px)/1 Unbounded;color:var(--gold)}
+.nums p{font-size:13px;color:var(--mute);margin-top:6px}
+.tl{display:grid;gap:18px;position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--g),var(--b),var(--r));transform-origin:top;transform:scaleY(0);transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .3s}
+.on .tl::before{transform:none}
+.tl .card{padding:22px 24px}
+.tl .card::before{content:"";position:absolute;left:-24px;top:28px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--bg)}
+.tl .card{overflow:visible}
+.tl h3{font-size:clamp(17px,1.8vw,22px);margin-top:4px}
+.tl p{font-size:16px;color:var(--mute);margin-top:6px}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(max-width:900px){.gm{grid-template-columns:1fr}}
+</style>
+<section class="s" data-t="Герман">
+<div class="in gm">
+<div>
+<div class="tag a">5-й председатель</div>
+<h1 class="name a">Гаджимагомедов<br>Герман<small>Вёл землячество до Магомеднура</small></h1>
+<p class="lead a">Выпускник РТУ МИРЭА, сейчас магистрант НИТУ МИСИС.</p>
+</div>
+<div class="tl st">
+<div class="card"><div class="grp">Выпускник</div><h3>РТУ МИРЭА, 2022–2026</h3><p>Бизнес-информатика, профиль «Архитектура предприятия»</p></div>
+<div class="card"><div class="grp">Магистрант</div><h3>НИТУ МИСИС, магистратура</h3><p>Прикладная информатика, «Искусственный интеллект и машинное обучение»</p></div>
+</div>
+</div>
+</section>
+
+<!-- 9. Стипендии МИРЭА -->
+<style>
+.sch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.sch .card{padding:18px 20px}
+.sch h3{font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.sch p{color:var(--mute);font-size:14px;margin-top:8px}
+.sum{white-space:nowrap;font:700 13px Manrope;color:var(--bg);background:var(--gold);border-radius:999px;padding:3px 10px}
+.grp{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:980px){.sch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sch{grid-template-columns:1fr}}
+</style>
+<section class="s" data-t="Стипендии">
+<div class="in">
+<div class="tag a">Деньги за успехи</div>
+<h2 class="a">Стипендии <span class="gold">РТУ МИРЭА</span></h2>
+<div class="sch st" id="sch"></div>
+<p class="note a">Размеры базовых выплат утверждает Учёный совет каждый год — актуальные цифры и сроки подачи смотрите в ЛКС и на student.mirea.ru.</p>
+</div>
+</section>
+
+<!-- 6. Глава РД -->
+<style>
+.rd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.medal{position:relative;width:min(380px,78vw);aspect-ratio:1;justify-self:center}
+.medal .disc{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e6b84a 40%,#9a6a1c 80%);box-shadow:inset 0 -14px 30px rgba(0,0,0,.35),0 30px 70px rgba(0,0,0,.55);display:grid;place-items:center;text-align:center;color:#2a1a04;animation:float 6s ease-in-out infinite}
+.medal .disc b{display:block;font:900 clamp(26px,4vw,40px)/1 Unbounded}
+.medal .disc span{font:700 13px Manrope;display:block;margin-top:8px;padding:0 14%}
+.medal .stripes{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--g) 0 33.3%,var(--b) 0 66.6%,var(--r) 0);mask:radial-gradient(circle,transparent 63%,#000 64%,#000 69%,transparent 70%);-webkit-mask:radial-gradient(circle,transparent 63%,#000 64%,#000 69%,transparent 70%);animation:spin 18s linear infinite}
+.kv{display:grid;gap:12px;margin-top:24px}
+.kv .card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px 18px}
+.kv .i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:900 18px Unbounded;color:var(--bg);background:var(--gold)}
+.kv p{color:var(--mute);font-size:15px}
+.kv h3{font-size:15px;margin-bottom:4px}
+@media(max-width:860px){.rd{grid-template-columns:1fr}.medal{width:min(260px,64vw)}}
+</style>
+<section class="s" data-t="Стипендия Главы РД">
+<div class="in rd">
+<div class="medal a"><div class="stripes"></div><div class="disc"><div><b>Глава<br>РД</b><span>стипендия для студентов и аспирантов</span></div></div></div>
+<div>
+<div class="tag a">Специально для нас</div>
+<h2 class="a">Стипендия <span class="gold">Главы Республики Дагестан</span></h2>
+<p class="lead a">Её получают не только в вузах Дагестана — студенты и аспиранты московских и петербургских вузов тоже в списках.</p>
+<div class="kv st">
+<div class="card"><div class="i">?</div><div><h3>За что</h3><p>За особые успехи в учёбе и научных исследованиях.</p></div></div>
+<div class="card"><div class="i">1</div><div><h3>На какой срок</h3><p>Назначается распоряжением Главы РД с 1 сентября сроком на один год.</p></div></div>
+<div class="card"><div class="i">§</div><div><h3>Основание</h3><p>Указ Главы РД от 3 декабря 2014 г. № 264 «О стипендиях Главы Республики Дагестан».</p></div></div>
+<div class="card"><div class="i">★</div><div><h3>Как готовиться</h3><p>Копите портфолио заранее: оценки «отлично», статьи, конференции, олимпиады, хакатоны, гранты.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11. Интерактив -->
+<style>
+.play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;margin-top:16px;align-items:start}
+.round{padding:14px 14px 18px;text-align:center}
+.round svg{width:100%;max-width:440px;max-height:calc(100dvh - 370px);min-height:260px;display:block;margin:0 auto;overflow:visible}
+.seat{transition:opacity .4s}
+.seat .fig{fill:#2c4a3e;transition:fill .5s}
+.seat .chair{fill:#13291f;stroke:rgba(230,184,74,.25)}
+.seat.done .fig{fill:#6f6a52}
+.seat.cur .fig{fill:url(#figG)}
+.seat .halo{fill:none;stroke:var(--gold);stroke-width:2;opacity:0}
+.seat.cur .halo{opacity:1;animation:hal 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hal{50%{transform:scale(1.25);opacity:.2}}
+.seat.cur g.body{animation:nod 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes nod{50%{transform:translateY(-3px)}}
+.beam{fill:none;stroke:var(--gold2);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 7;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+.table{fill:url(#tabG);stroke:rgba(230,184,74,.45);stroke-width:2}
+#ring{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:314.2;transition:stroke-dashoffset 1s linear,stroke .3s;transform:rotate(-90deg);transform-origin:200px 200px}
+.rbg{fill:none;stroke:rgba(243,239,226,.1);stroke-width:7}
+#tt{font:900 40px Unbounded;fill:var(--ink)}
+.tsub{font:700 11px Manrope;fill:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:700 15px Manrope;background:var(--gold);color:var(--bg);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(230,184,74,.35)}
+.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.btn.sm{min-height:44px;min-width:44px;padding:0 12px}
+.cnt{font-size:14px;color:var(--mute);margin-top:10px}
+.cnt b{font:900 20px Unbounded;color:var(--gold);margin:0 4px}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px}
+.step .d{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:900 20px Unbounded;color:var(--bg);background:var(--gold)}
+.step p{color:var(--mute);font-size:14px}
+.bonus{margin-top:10px}
+.bonus .q{font:500 clamp(15px,1.5vw,19px)/1.35 Unbounded;min-height:2.8em;margin:8px 0 12px;transition:opacity .25s,transform .25s}
+@media(max-width:900px){.play{grid-template-columns:1fr}}
+</style>
+<section class="s" data-t="Знакомство">
+<div class="in">
+<div class="tag a">Интерактив</div>
+<h2 class="a">Давайте <span class="gold">знакомиться</span></h2>
+<p class="lead a">Идём по кругу: каждый рассказывает о себе и передаёт слово соседу.</p>
+<div class="play">
+<div class="card round a">
+<svg viewBox="0 0 400 400" id="tbl" aria-label="Схема круга знакомства"></svg>
+<div class="row"><button class="btn" id="nx">Следующий →</button><button class="btn ghost" id="rs">Сначала</button><button class="btn ghost sm" id="sm" aria-label="Меньше мест">−</button><button class="btn ghost sm" id="sp" aria-label="Больше мест">+</button></div>
+<div class="cnt">«−» и «+» — число мест · Рассказали о себе: <b id="cn">0</b> из <b id="ct">10</b></div>
+</div>
+<div class="st">
+<div class="steps">
+<div class="card step"><div class="d">1</div><div><h3>Имя</h3><p>Как тебя зовут и откуда ты — район, город, село.</p></div></div>
+<div class="card step"><div class="d">2</div><div><h3>Где учишься</h3><p>Институт, направление и курс в РТУ МИРЭА.</p></div></div>
+<div class="card step"><div class="d">3</div><div><h3>Интересы</h3><p>Чем горишь: спорт, IT, музыка, книги, проекты.</p></div></div>
+</div>
+<div class="card bonus"><div class="grp">Бонус-вопрос</div><p class="q" id="q">Нажмите кнопку — и вопрос выпадет случайно.</p><button class="btn ghost" id="qb">Случайный вопрос</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 8. Организации -->
+<style>
+.orgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px}
+.org{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;padding:24px}
+.org .lg{width:150px;height:150px;border-radius:50%;background:#f4f1e8;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line),0 20px 40px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.org:hover .lg{transform:rotate(-8deg) scale(1.05)}
+.org .lg img{width:92%;height:92%;object-fit:contain}
+.org h3{font-size:clamp(20px,2.2vw,26px)}
+.org p{color:var(--mute);font-size:15px;margin-top:8px}
+@media(max-width:900px){.orgs{grid-template-columns:1fr}}
+@media(max-width:480px){.org{grid-template-columns:1fr;text-align:center}.org .lg{margin:0 auto}}
+</style>
+<section class="s" data-t="Организации">
+<div class="in">
+<div class="tag a">Рекомендуем</div>
+<h2 class="a">Куда ещё <span class="gold">вступить</span></h2>
+<p class="lead a">Организации, в которых мы советуем состоять: больше людей, больше возможностей.</p>
+<div class="orgs st">
+<div class="card org"><div class="lg"><img src="amd.webp" alt="Логотип АМД"></div><div><h3>АМД</h3><p>Сообщество дагестанской молодёжи: встречи, проекты и поддержка своих в Москве.</p></div></div>
+<div class="card org"><div class="lg"><img src="itclub.webp" alt="Логотип Moscow IT Club"></div><div><h3>Moscow IT Club</h3><p>IT-сообщество: нетворкинг, совместные проекты, хакатоны и путь в профессию.</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- 9. Финал -->
+<style>
+.fin{text-align:center;display:flex;flex-direction:column;align-items:center}
+.fin img{width:min(190px,44vw);border-radius:50%;box-shadow:0 0 0 3px rgba(230,184,74,.6),0 0 80px rgba(230,184,74,.35);animation:float 6s ease-in-out infinite}
+.fin h2{font-size:clamp(34px,6vw,80px);font-weight:900;margin-top:28px}
+.fin .lead{margin-left:auto;margin-right:auto}
+.burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.burst i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0;animation:rise 6s linear infinite}
+@keyframes rise{10%{opacity:.9}100%{transform:translateY(-105vh);opacity:0}}
+</style>
+<section class="s" data-t="Финал">
+<div class="burst" id="burst"></div>
+<div class="in fin">
+<img class="a" src="zeml.webp" alt="Логотип землячества">
+<h2 class="a">Вместе — <span class="gold">сильнее</span></h2>
+<p class="lead a">Спасибо, что пришли! Приводите друзей, предлагайте идеи мероприятий и пишите председателю — землячество делаем мы все.</p>
+<div class="meta a" style="justify-content:center"><span class="pill">Дагестанское землячество РТУ МИРЭА</span></div>
+</div>
+</section>
+
+</main>
+
+<nav class="nav" aria-label="Навигация по слайдам">
+<button id="prev" aria-label="Назад">‹</button>
+<div class="dots" id="dots"></div>
+<span class="num" id="num">1/13</span>
+<button id="next" aria-label="Вперёд">›</button>
+</nav>
+
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const chairs=['Алиаскер','Мансур','Абдулгамид','Гамзат','Герман','Магомеднур'];
+document.getElementById('people').innerHTML=chairs.map((n,i)=>`<div class="pp${i===chairs.length-1?' now':''}" style="transition-delay:${.35+i*.28}s"><div class="av">${n[0]}</div><div class="n">${n}</div><div class="k">${i===chairs.length-1?'Действующий председатель':i+1+'-й председатель'}</div></div>`).join('');
+
+const sch=[
+['Базовая','Государственная академическая','','Ежемесячно всем бюджетникам, кто сдал сессию на «хорошо» и «отлично». Без заявления.'],
+['Базовая','Повышенная академическая (ПГАС)','','Конкурс каждый семестр за особые достижения: учёба, наука, общественная, творческая или спортивная деятельность.'],
+['Социальная','Государственная социальная','','Для студентов из льготных категорий, назначается по заявлению и справке.'],
+['Социальная','Повышенная для 1–2 курсов','','Получателям соцстипендии, которые учатся на «хорошо» и «отлично».'],
+['Именная МИРЭА','Президента РТУ МИРЭА А.С. Сигова','25 000 ₽/мес','С 2-го курса, бюджет, «отлично» и «хорошо» за всё время плюс серьёзные научные достижения.'],
+['Именная МИРЭА','Им. первого ректора Н.Н. Евтихиева','','Именная стипендия университета для сильнейших студентов — конкурс в ЛКС.'],
+['Федеральная','Президента и Правительства РФ','','За выдающиеся успехи в учёбе и науке, в т.ч. по приоритетным направлениям экономики.'],
+['Городская','Именная Правительства Москвы','','Около 2000 студентов 1–4 курсов столичных вузов на бюджете по важным для города направлениям.'],
+['Поддержка','Материальная помощь','','Для нуждающихся студентов очной бюджетной формы — по заявлению.']];
+document.getElementById('sch').innerHTML=sch.map(s=>`<div class="card"><div class="grp">${s[0]}</div><h3>${s[1]}${s[2]?`<span class="sum">${s[2]}</span>`:''}</h3><p>${s[3]}</p></div>`).join('');
+const ag=[['Знакомство','РТУ МИРЭА, землячество и кто сейчас его ведёт'],['Цели и планы','Мероприятия, футбол, хакатоны — куда двигаемся'],['Председатели','Все, кто вёл землячество все эти годы'],['Стипендии','Какие выплаты есть в МИРЭА и стипендия Главы РД'],['Игра','Круг знакомства: имя, учёба, интересы'],['Куда вступить','Организации, которые мы рекомендуем'],['Общение','Чай, разговоры и вопросы — в неформальной обстановке'],['Фото','Общее фото землячества на память']];
+document.getElementById('agenda').innerHTML=ag.map((a,i)=>`<div class="card ag${i===4?' hot':''}"><div class="no">${i+1}</div><h3>${a[0]}</h3><p>${a[1]}</p><span class="bar" style="transition-delay:${.5+i*.12}s"></span></div>`).join('');
+document.querySelectorAll('h2').forEach(h=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const o=document.createElement('span');o.className='w';const i=document.createElement('span');i.textContent=w;o.append(i);f.append(o)});c.replaceWith(f)}else walk(c)})};walk(h);h.querySelectorAll('.w>span').forEach((x,k)=>x.style.transitionDelay=(.08+k*.07)+'s')});
+document.querySelectorAll('.st').forEach(g=>[...g.children].forEach((c,i)=>c.style.transitionDelay=(.25+i*.09)+'s'));
+
+const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.s')],dots=document.getElementById('dots'),num=document.getElementById('num'),prog=document.getElementById('prog'),mtn=document.getElementById('mtn');
+dots.innerHTML=slides.map((s,i)=>`<b title="${s.dataset.t}" data-i="${i}"></b>`).join('');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55){const i=slides.indexOf(e.target);cur=i;slides.forEach(x=>x.classList.toggle('cur',x===e.target));e.target.classList.add('on');
+[...dots.children].forEach((d,k)=>d.classList.toggle('cur',k===i));num.textContent=(i+1)+'/'+slides.length;prog.style.width=((i+1)/slides.length*100)+'%';mtn.style.transform=`translateX(${-i*0.6}%)`;try{if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1))}catch(_){}}}),{root:deck,threshold:[.55]});
+slides.forEach(s=>io.observe(s));
+dots.addEventListener('click',e=>{if(e.target.dataset.i)go(+e.target.dataset.i)});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+else if(e.key==='f'||e.key==='F'||e.key==='а'||e.key==='А'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}}});
+const h=+(location.hash.match(/^#s(\d+)$/)||[])[1];if(h>1)setTimeout(()=>slides[h-1]&&slides[h-1].scrollIntoView({inline:'start'}),60);
+deck.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){const s=slides[cur];if(s.scrollHeight>s.clientHeight+4){const atEnd=s.scrollTop+s.clientHeight>=s.scrollHeight-4,atTop=s.scrollTop<=0;if((e.deltaY>0&&!atEnd)||(e.deltaY<0&&!atTop))return}e.preventDefault();if(wl)return;wl=1;setTimeout(()=>wl=0,700);go(cur+(e.deltaY>0?1:-1))}},{passive:false});
+let wl=0;
+const cg=document.getElementById('cg');let lastCard=null;
+document.addEventListener('pointermove',e=>{cg.style.transform=`translate(${e.clientX-200}px,${e.clientY-200}px)`;const c=e.target.closest&&e.target.closest('.card');if(lastCard&&lastCard!==c){lastCard.style.transform='';lastCard=null}if(c){const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');if(!c.closest('.round')&&!rm){c.style.transform=`perspective(800px) rotateX(${(-py*6).toFixed(2)}deg) rotateY(${(px*6).toFixed(2)}deg) translateY(-3px)`;lastCard=c}}});
+
+/* count up */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,from=to>100?to-80:0,t0=performance.now();cio.unobserve(el);
+const tick=t=>{const k=Math.min(1,(t-t0)/1600),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent=v;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* bonus questions */
+const qs=['Хинкал или чуду — что выбираешь?','Самое красивое место в Дагестане, по-твоему?','На каком языке Дагестана ты говоришь?','Чему тебя научила Москва за первый год?','Твоё главное достижение в учёбе?','Какой праздник землячества устроим следующим?','Любимое блюдо мамы?','Кем видишь себя через пять лет?','Какой навык хочешь прокачать в этом году?','Самая смешная история из общаги?'];
+let qi=-1;const qel=document.getElementById('q');
+document.getElementById('qb').onclick=()=>{let n;do{n=Math.floor(Math.random()*qs.length)}while(n===qi&&qs.length>1);qi=n;qel.style.opacity=0;qel.style.transform='translateY(8px)';setTimeout(()=>{qel.textContent=qs[n];qel.style.opacity=1;qel.style.transform='none'},220)};
+
+/* round table */
+const svg=document.getElementById('tbl'),cnEl=document.getElementById('cn'),ctEl=document.getElementById('ct');
+let N=10,act=0,done=0;
+const pos=i=>{const a=-Math.PI/2+i*2*Math.PI/N;return[200+158*Math.cos(a),200+158*Math.sin(a),a]};
+const fig=i=>{const[x,y]=pos(i);return `<g class="seat" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="cursor:pointer"><rect class="chair" x="-22" y="-6" width="44" height="34" rx="12"/><circle class="halo" cx="0" cy="-6" r="30"/><g class="body"><path class="fig" d="M-19 24c0-15 8-24 19-24s19 9 19 24z"/><circle class="fig" cx="0" cy="-12" r="10"/></g></g>`};
+const render=()=>{svg.innerHTML=`<defs><radialGradient id="tabG" cx=".4" cy=".35"><stop offset="0" stop-color="#1f4c3a"/><stop offset="1" stop-color="#0c2219"/></radialGradient><linearGradient id="figG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd97a"/><stop offset="1" stop-color="#c58b2b"/></linearGradient></defs>
+<circle class="table" cx="200" cy="200" r="112"/><circle cx="200" cy="200" r="98" fill="none" stroke="rgba(230,184,74,.18)" stroke-dasharray="2 6"/>
+<path class="beam" id="beam" d=""/>${Array.from({length:N},(_,i)=>fig(i)).join('')}
+<text class="tsub" x="200" y="176" text-anchor="middle">сейчас говорит</text><text id="tt" x="200" y="222" text-anchor="middle">1</text><text class="tsub" x="200" y="246" text-anchor="middle">место за столом</text>`;ctEl.textContent=N;upd()};
+const upd=()=>{svg.querySelectorAll('.seat').forEach(g=>{const i=+g.dataset.i;g.classList.toggle('cur',i===act);g.classList.toggle('done',i<act)});
+svg.querySelector('#tt').textContent=act+1;
+const b=svg.querySelector('#beam');if(act>0){const[x1,y1]=pos(act-1),[x2,y2]=pos(act);const mx=(x1+x2)/2,my=(y1+y2)/2,k=.72;b.setAttribute('d',`M${x1} ${y1} Q${200+(mx-200)*k} ${200+(my-200)*k} ${x2} ${y2}`)}else b.setAttribute('d','');cnEl.textContent=done};
+document.getElementById('nx').onclick=()=>{if(done<N)done++;act=(act+1)%N;if(act===0)done=N;upd()};
+document.getElementById('rs').onclick=()=>{act=0;done=0;upd()};
+document.getElementById('sp').onclick=()=>{if(N<16){N++;render()}};
+document.getElementById('sm').onclick=()=>{if(N>4){N--;if(act>=N)act=N-1;if(done>N)done=N;render()}};
+svg.addEventListener('click',e=>{const g=e.target.closest('.seat');if(g){act=+g.dataset.i;upd()}});
+render();
+
+/* final sparks */
+document.getElementById('burst').innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i*0.41)%6}s;animation-duration:${5+(i%5)}s;transform:scale(${.5+(i%3)*.4})"></i>`).join('');
+
+/* circuit background */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,paths=[],pulses=[];
+const build=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);paths=[];const g=48,n=Math.round(W*H/38000);
+for(let k=0;k<n;k++){let x=Math.round(Math.random()*W/g)*g,y=Math.round(Math.random()*H*.75/g)*g;const p=[[x,y]];for(let s=0;s<4+Math.random()*4;s++){if(Math.random()<.5)x+=(Math.random()<.5?-1:1)*g*(1+Math.floor(Math.random()*3));else y+=(Math.random()<.5?-1:1)*g*(1+Math.floor(Math.random()*2));p.push([x,y])}paths.push(p)}
+pulses=paths.map((p,i)=>({p,t:Math.random(),v:.0015+Math.random()*.003}))};
+const len=p=>{let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L};
+const at=(p,t)=>{let L=len(p)*t;for(let i=1;i<p.length;i++){const s=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(L<=s){const k=s?L/s:0;return[p[i-1][0]+(p[i][0]-p[i-1][0])*k,p[i-1][1]+(p[i][1]-p[i-1][1])*k]}L-=s}return p[p.length-1]};
+const frame=()=>{cx.clearRect(0,0,W,H);const gr=cx.createRadialGradient(W*.75,H*.3,0,W*.75,H*.3,W*.7);gr.addColorStop(0,'rgba(31,138,76,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
+cx.lineWidth=1;cx.strokeStyle='rgba(230,184,74,.09)';for(const p of paths){cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.fillStyle='rgba(230,184,74,.18)';const e=p[p.length-1];cx.beginPath();cx.arc(e[0],e[1],2.5,0,7);cx.fill()}
+for(const q of pulses){q.t+=q.v;if(q.t>1)q.t=0;const[x,y]=at(q.p,q.t);const g2=cx.createRadialGradient(x,y,0,x,y,10);g2.addColorStop(0,'rgba(255,217,122,.9)');g2.addColorStop(1,'rgba(255,217,122,0)');cx.fillStyle=g2;cx.beginPath();cx.arc(x,y,10,0,7);cx.fill()}
+if(Math.random()<.004&&stars.length<2)stars.push({x:Math.random()*W*.8,y:Math.random()*H*.35,l:0});
+for(const st of stars){st.l+=.018;const x=st.x+st.l*420,y=st.y+st.l*160,g3=cx.createLinearGradient(x-120,y-46,x,y);g3.addColorStop(0,'rgba(255,217,122,0)');g3.addColorStop(1,`rgba(255,240,200,${1-st.l})`);cx.strokeStyle=g3;cx.lineWidth=2;cx.beginPath();cx.moveTo(x-120,y-46);cx.lineTo(x,y);cx.stroke()}
+stars=stars.filter(st=>st.l<1);
+if(!rm)requestAnimationFrame(frame)};let stars=[];
+build();frame();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();if(rm)frame()},200)});
+}
+</script>
+</body>
+</html>
